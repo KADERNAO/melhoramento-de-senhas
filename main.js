@@ -9,6 +9,8 @@ const botoes = document.querySelectorAll('.parametro-senha__botao');
 const campoSenha = document.querySelector('#campo-senha');
 const checkbox = document.querySelectorAll('.checkbox');
 const forcaSenha = document.querySelector ('.forca');
+const btnCopiar = document.getElementById('copiarSenha');  // Botão de copiar
+const feedback = document.getElementById('feedback'); // Feedback visual
 
 botoes[0].onclick = diminuiTamanho;
 botoes[1].onclick = aumentaTamanho;
@@ -20,6 +22,7 @@ function diminuiTamanho() {
     numeroSenha.textContent = tamanhoSenha;
     geraSenha();
 }
+
 function aumentaTamanho() {
     if (tamanhoSenha < 20) {
         tamanhoSenha++;
@@ -35,7 +38,6 @@ for (i = 0; i < checkbox.length; i++) {
 geraSenha();
 
 function geraSenha() {
-
     let alfabeto = '';
     if (checkbox[0].checked) {
         alfabeto = alfabeto + letrasMaiusculas;
@@ -49,7 +51,7 @@ function geraSenha() {
     if (checkbox[3].checked) {
         alfabeto = alfabeto + simbolos;
     }
-  
+
     let senha = '';
     for (let i = 0; i < tamanhoSenha; i++) {
         let numeroAleatorio = Math.random() * alfabeto.length;
@@ -57,19 +59,39 @@ function geraSenha() {
         senha = senha + alfabeto[numeroAleatorio];
     }
     campoSenha.value = senha;
-    classificaSenha (alfabeto.length);
+    classificaSenha(alfabeto.length);
 }
 
+// Função para classificar a força da senha
 function classificaSenha(tamanhoAlfabeto){
     let entropia = tamanhoSenha * Math.log2(tamanhoAlfabeto);
     forcaSenha.classList.remove('fraca','media','forte');
-        if (entropia > 57){
-           forcaSenha.classList.add('forte');
-        } else if (entropia > 35 && entropia <= 57) {
-            forcaSenha.classList.add('media');
-        } else if (entropia <= 35){
-            forcaSenha.classList.add('fraca');
-        }
-        const valorEntropia = document.querySelector('.entropia');
-        valorEntropia.textContent = "Um computador pode levar até " + Math.floor(2**entropia/(100e6*60*60*24)) + " dias para descobrir essa senha.";
+    if (entropia > 57){
+       forcaSenha.classList.add('forte');
+    } else if (entropia > 35 && entropia <= 57) {
+        forcaSenha.classList.add('media');
+    } else if (entropia <= 35){
+        forcaSenha.classList.add('fraca');
+    }
+    const valorEntropia = document.querySelector('.entropia');
+    valorEntropia.textContent = "Um computador pode levar até " + Math.floor(2**entropia/(100e6*60*60*24)) + " dias para descobrir essa senha.";
 }
+
+// Função para copiar a senha
+btnCopiar.addEventListener('click', function() {
+    const senha = campoSenha.value;
+    if (senha) {
+        navigator.clipboard.writeText(senha).then(() => {
+            feedback.textContent = 'Senha copiada!';
+            feedback.classList.add('show');
+
+            // Remover o feedback após 2 segundos
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 2000);
+        }).catch(err => {
+            feedback.textContent = 'Falha ao copiar.';
+            feedback.classList.add('show');
+        });
+    }
+});

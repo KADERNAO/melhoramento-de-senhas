@@ -80,6 +80,7 @@ body{
     flex-direction: column;
     justify-content: center;
 }
+
 .parametro-senha{
     width: 50%;
     margin: 0 auto;
@@ -98,6 +99,11 @@ body{
     font-size: 24px;
     cursor: pointer;
 }
+
+.parametro-senha__botao:focus {
+    outline: none;
+}
+
 .parametro-senha__texto{
     padding: 24px;
     border-top: 2px solid var(--borda);
@@ -147,5 +153,28 @@ body{
 @media screen and (min-width: 768px) {
     .parametro-coluna__senha{
         flex-direction: row;
+    }
+}
+
+/* Estilo para o Feedback Visual */
+.feedback {
+    visibility: hidden;
+    color: green;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.feedback.show {
+    visibility: visible;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Animação para o feedback visual */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }
